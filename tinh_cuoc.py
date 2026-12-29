@@ -6,6 +6,8 @@ FEES = [22000, 27000, 33000, 45000, 60000]  # đồng; mức cuối cho kiện t
 
 def shipping_fee(weight):
     # Cước giao nội thành theo khối lượng (gam).
+    if weight <= 0:
+        return f"khoi luong khong hop le: {weight}"
     return FEES[bisect_right(LIMITS, weight)]
 
 
